@@ -1,1 +1,16 @@
-<p>task-form works!</p>
+<form class="task-form" (submit)="enviarFormulario($event, inputTitulo, selectPrioridad)">
+  <input
+    #inputTitulo
+    type="text"
+    placeholder="Tarea nueva:"
+    required
+  />
+
+  <select #selectPrioridad>
+    <option value="baja">Baja</option>
+    <option value="media" selected>Media</option>
+    <option value="alta">Alta</option>
+  </select>
+
+  <button type="submit">Añadir</button>
+</form>

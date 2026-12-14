@@ -1,9 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Tarea } from '../../models/tarea.model';
 
 @Component({
-  imports: [],
   selector: 'app-task-item',
-  styleUrl: './task-item.css',
+  standalone: true,
+  imports: [],
   templateUrl: './task-item.html',
+  styleUrl: './task-item.css'
 })
-export class TaskItem {}
+export class TaskItemComponent {
+  @Input({ required: true }) tarea!: Tarea;
+  @Output() estadoCambiado = new EventEmitter<number>();
+
+  public notificarCambioEstado(): void {
+    this.estadoCambiado.emit(this.tarea.id);
+  }
+}
