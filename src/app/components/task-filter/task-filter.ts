@@ -1,9 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TipoFiltro } from '../../models/tarea.model';
 
 @Component({
-  imports: [],
   selector: 'app-task-filter',
-  styleUrl: './task-filter.css',
+  standalone: true,
+  imports: [],
   templateUrl: './task-filter.html',
+  styleUrl: './task-filter.css'
 })
-export class TaskFilter {}
+export class TaskFilterComponent {
+  @Input() filtroActivo: TipoFiltro = 'todas';
+  @Output() filtroCambiado = new EventEmitter<TipoFiltro>();
+
+  public seleccionarFiltro(filtro: TipoFiltro): void {
+    this.filtroCambiado.emit(filtro);
+  }
+}
