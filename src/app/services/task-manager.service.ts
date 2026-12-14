@@ -8,13 +8,13 @@ export class TaskManagerService {
   private tareas: Tarea[] = [
     {
       id: 1,
-      titulo: 'Configurar proyecto Angular Standalone',
+      titulo: 'Ganar el sengundo mundial',
       prioridad: 'alta',
       completada: true
     },
     {
       id: 2,
-      titulo: 'Migrar vistas a directivas @if y @for',
+      titulo: 'Terminar curso OpenWebinars',
       prioridad: 'media',
       completada: false
     }
