@@ -1,1 +1,12 @@
-<p>task-item works!</p>
+<li class="task-row" [class.completada]="tarea.completada">
+  <div class="task-datos">
+    <span class="titulo">{{ tarea.titulo }}</span>
+    <span class="prioridad" [attr.data-prioridad]="tarea.prioridad">
+      {{ tarea.prioridad }}
+    </span>
+  </div>
+
+  <button type="button" (click)="notificarCambioEstado()">
+    {{ tarea.completada ? 'Reabrir' : 'Completar' }}
+  </button>
+</li>
